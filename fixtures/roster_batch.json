@@ -1,0 +1,38 @@
+{
+  "batch_no": "RR-BATCH-01",
+  "page_no": 1,
+  "receipts": [
+    {
+      "receipt_ref": "rr-app-a-hi-82",
+      "initial_score": 82,
+      "nib_ref": "rr-nib-a",
+      "nib_model": "恒墨 No.RA F45",
+      "language": "de",
+      "term": "fein"
+    },
+    {
+      "receipt_ref": "rr-app-a-lo-38",
+      "initial_score": 38,
+      "nib_ref": "rr-nib-a",
+      "nib_model": "恒墨 No.RA F45",
+      "language": "en",
+      "term": "fine"
+    },
+    {
+      "receipt_ref": "rr-app-b-hi-82",
+      "initial_score": 82,
+      "nib_ref": "rr-nib-b",
+      "nib_model": "恒墨 No.RB F46",
+      "language": "en",
+      "term": "fine"
+    },
+    {
+      "receipt_ref": "rr-app-b-lo-38",
+      "initial_score": 38,
+      "nib_ref": "rr-nib-b",
+      "nib_model": "恒墨 No.RB F46",
+      "language": "de",
+      "term": "fein"
+    }
+  ]
+}

@@ -43,10 +43,14 @@ def grade_for(value):
 
 
 def match_inventory(conn, grade, lang, target, margin, first_year, last_year):
-    rows = conn.execute('SELECT ref FROM appraisals_current WHERE confidence>=70 ORDER BY ref')
+    # 买家候选只取达到登记分数线的鉴定回执：38 分低档仅用于核读名录，
+    # 绝不能作为英文查笔宽的候选（confidence 与初登分 score 双重门槛）。
+    rows = conn.execute(
+        "SELECT ref FROM appraisals_current WHERE confidence>=70 AND score>=70 ORDER BY ref"
+    )
     for row in rows:
         proof = appraisals.read_live(conn, row['ref'])
-        if proof is None:
+        if proof is None or proof['score'] < 70:
             continue
         order = queries.read_live(conn, proof['queries_ref'])
         translation = translations.read_live(conn, order['translations_ref'])

@@ -11,6 +11,7 @@
 | 术语译本 | `translation` | nib_key, language, term, approved | rank, score |
 | 古董询价 | `query` | translation_key, buyer, year | rank, score |
 | 鉴定回执 | `appraisal` | query_key, evidence, confidence | rank, score |
+| 核读名录 | `register-roster` / `claim-roster` / `inspect-roster` | batch_no, shift, inspector | 回执号、初登分、笔尖型号、德英译词对照 |
 
 首次启动需要 Python 3.11.2，无需安装依赖。数据库默认写到 `data/service.sqlite3`。
 
@@ -40,3 +41,18 @@ python3 -m app call find-imported-nibs --body '{"term": "fine", "language": "en"
 ```
 
 确认数据的在线传播时，查询 `inspect-appraisal` 可读取持久化回执。
+
+## 核读名录（高低两档同班核读）
+
+同一批鉴定回执中 82 分高档与 38 分低档各半；只复看高档会把批次均值从 60
+显示成 82。核读名录按目录页把每张 38 分与同款 82 分配成一对、两班分领两款
+笔尖，每张回执只读一遍；38 分仅供核对，买家英文查笔宽不作候选。两名质量员
+并发领取由数据库原子分班，原班键控重试不新增名录，晚到同款同分回执不改原班。
+512 对规模下首班两张新增占用压在 0.20 MiB 内。详见 [docs/roster.md](docs/roster.md)。
+
+```sh
+python3 -m app roster-demo
+python3 -m app call seed-roster --role operator
+python3 -m app call claim-roster --body '{"batch_no":"RR-BATCH-01","inspector":"甲"}' --role operator
+python3 -m app call inspect-roster --body '{"batch_no":"RR-BATCH-01","shift":1}' --role viewer
+```
